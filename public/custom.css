@@ -1,0 +1,61 @@
+.sidebar-tailwind {
+    background-color: #1f2937 !important; /* gray-800 */
+    color: #ffffff;
+}
+
+.sidebar-tailwind .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Asegura que el sidebar esté debajo del navbar */
+.main-sidebar {
+    margin-top: 56px; /* altura estándar del navbar */
+}
+
+/* Ajusta el contenido principal */
+.content-wrapper {
+    padding-top: 56px;
+}
+
+/* Estilos de validación */
+.is-invalid { border-color: #dc3545 !important; }
+.is-invalid:focus { box-shadow: 0 0 0 .2rem rgba(220,53,69,.25); }
+.ts-wrapper.is-invalid .ts-control { border-color:#dc3545 !important; }
+.ts-wrapper.is-invalid .ts-control:focus { box-shadow: 0 0 0 .2rem rgba(220,53,69,.25); }
+.invalid-feedback { display:block; }
+
+/* Botón outline purple personalizado */
+.btn-outline-purple {
+    color: #6f42c1;
+    border-color: #6f42c1;
+}
+.btn-outline-purple:hover {
+    color: #fff;
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+}
+.btn-outline-purple:focus,
+.btn-outline-purple.focus {
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.5);
+}
+
+/* Botón purple sólido */
+.btn-purple {
+    color: #fff;
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+}
+.btn-purple:hover {
+    color: #fff;
+    background-color: #5a32a3;
+    border-color: #5a32a3;
+}
+.btn-purple:focus,
+.btn-purple.focus {
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.5);
+}
+
+/* Spinner purple */
+.spinner-border.text-purple {
+    color: #6f42c1 !important;
+}

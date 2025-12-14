@@ -1,0 +1,88 @@
+# --- Laravel / PHP project ignore ---
+
+# Logs & debug
+*.log
+storage/logs/*
+storage/debugbar/*
+
+# OS / misc
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+
+# IDE / editors
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+/.php-cs-fixer.cache
+.php-cs-fixer.cache
+
+# Auth / tokens
+/auth.json
+
+# Dependencies
+/node_modules
+/vendor
+
+# Frontend build
+/public/build
+/public/hot
+/public/storage
+
+# Laravel storage/framework (cache, sessions, views, testing)
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+
+# Keys
+/storage/*.key
+
+# Custom utility folders
+/storage/pail
+
+# Composer / npm lock (optional keep) - keep composer.lock tracked if desired; comment out if needed
+# composer.lock
+pnpm-lock.yaml
+yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage / reports
+coverage/
+clover.xml
+phpunit.xml.bak
+
+# Caches / temp
+bootstrap/cache/*.php
+*.cache
+*.tmp
+*.swp
+*.swo
+*.orig
+*.bak
+
+# SQLite local databases
+database/*.sqlite
+
+# Keep stubs/examples
+!storage/app/.gitignore
+!storage/framework/.gitignore
+!storage/logs/.gitignore
+
+# Git keep markers
+**/.gitkeep
+
+# End of .gitignore

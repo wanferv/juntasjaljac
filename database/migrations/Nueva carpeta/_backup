@@ -1,0 +1,75 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('gup_vot_votaciones', function (Blueprint $table) {
+            $table->id();
+            $table->string('titulo');
+            $table->text('descripcion')->nullable();
+            $table->enum('tipo', ['publica', 'privada'])->default('publica');
+            $table->dateTime('fecha_inicio');
+            $table->dateTime('fecha_fin');
+            $table->enum('estado', ['borrador', 'activa', 'cerrada', 'anulada'])->default('borrador');
+            $table->unsignedBigInteger('id_junta')->nullable(); // Optional link to a junta
+            $table->unsignedBigInteger('created_by');
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
+        Schema::create('gup_vot_opciones', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_votacion');
+            $table->string('nombre');
+            $table->text('descripcion')->nullable();
+            $table->string('imagen')->nullable();
+            $table->timestamps();
+
+            $table->foreign('id_votacion')->references('id')->on('gup_vot_votaciones')->onDelete('cascade');
+        });
+
+        Schema::create('gup_vot_votos', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_votacion');
+            $table->unsignedBigInteger('id_opcion');
+            $table->string('hash_voto')->unique(); // Blockchain hash reference
+            $table->timestamp('fecha_voto');
+            $table->timestamps();
+
+            $table->foreign('id_votacion')->references('id')->on('gup_vot_votaciones')->onDelete('cascade');
+            $table->foreign('id_opcion')->references('id')->on('gup_vot_opciones')->onDelete('cascade');
+        });
+
+        Schema::create('gup_vot_participantes', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_votacion');
+            $table->unsignedBigInteger('id_usuario')->nullable(); // For registered users
+            $table->string('token_acceso')->nullable(); // For external users
+            $table->string('email_externo')->nullable();
+            $table->boolean('ha_votado')->default(false);
+            $table->dateTime('fecha_voto')->nullable();
+            $table->timestamps();
+
+            $table->foreign('id_votacion')->references('id')->on('gup_vot_votaciones')->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('gup_vot_participantes');
+        Schema::dropIfExists('gup_vot_votos');
+        Schema::dropIfExists('gup_vot_opciones');
+        Schema::dropIfExists('gup_vot_votaciones');
+    }
+};

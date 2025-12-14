@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Exportación Ofertas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .excel { background: #28a745; }
+        .csv { background: #17a2b8; }
+        .pdf { background: #dc3545; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            padding: 5px;
+            border-bottom: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de Exportación de Ofertas</h1>
+    <p>Haz clic en los botones para probar las exportaciones:</p>
+    
+    <div>
+        <button class="btn excel" onclick="testExport('excel')">
+            📊 Exportar a Excel
+        </button>
+        <button class="btn csv" onclick="testExport('csv')">
+            📄 Exportar a CSV
+        </button>
+        <button class="btn pdf" onclick="testExport('pdf')">
+            📕 Exportar a PDF
+        </button>
+    </div>
+
+    <h3>Registro de eventos:</h3>
+    <div class="log" id="log"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const time = new Date().toLocaleTimeString();
+            entry.innerHTML = `<strong>[${time}]</strong> ${message}`;
+            logDiv.insertBefore(entry, logDiv.firstChild);
+        }
+
+        function testExport(formato) {
+            log(`🚀 Iniciando exportación a ${formato.toUpperCase()}...`);
+            
+            const baseUrl = '/api/v1/ofertas/export/';
+            const url = `${baseUrl}${formato}`;
+            
+            log(`📍 URL: ${url}`);
+            
+            // Abrir en nueva pestaña
+            const newWindow = window.open(url, '_blank');
+            
+            if (newWindow) {
+                log(`✅ Ventana abierta correctamente`);
+            } else {
+                log(`❌ Bloqueador de ventanas emergentes activado`, 'error');
+                alert('Por favor, permite ventanas emergentes para descargar el archivo');
+            }
+        }
+
+        log('✨ Sistema de test cargado correctamente');
+    </script>
+</body>
+</html>

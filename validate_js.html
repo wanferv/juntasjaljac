@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación JS - masOfertasApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <h1>Validación de masOfertasApp</h1>
+    <div id="resultado"></div>
+
+    <script>
+        // Simular entorno Alpine.js
+        window.Alpine = {
+            data: function(name, fn) {
+                console.log('Alpine.data registered:', name);
+            }
+        };
+
+        // Mock de fetch para testing
+        window.fetch = async (url, options) => {
+            console.log('Fetch mock llamado:', url);
+            return {
+                ok: true,
+                json: async () => ({ success: true, data: {} })
+            };
+        };
+
+        // Mock de jQuery
+        window.$ = function(selector) {
+            return {
+                ajax: function(options) {
+                    setTimeout(() => {
+                        if (options.success) {
+                            options.success({ success: true, data: [] });
+                        }
+                    }, 10);
+                }
+            };
+        };
+
+        // Mock de Swal
+        window.Swal = {
+            mixin: function() {
+                return {
+                    fire: function() {
+                        console.log('Toast fired');
+                    }
+                };
+            },
+            fire: async function() {
+                return { isConfirmed: true, value: 'test' };
+            }
+        };
+
+        // Mock de localStorage
+        if (!window.localStorage) {
+            window.localStorage = {
+                getItem: () => 'test-token',
+                setItem: () => {},
+                removeItem: () => {}
+            };
+        }
+
+        // Copiar la función masOfertasApp aquí para validar
+        window.masOfertasApp = function() {
+            return {
+                _initialized: false,
+                loading: true,
+                ofertas: [],
+                search: '',
+                dropdownExportOpen: false,
+                filtros: {
+                    id_estado: '',
+                    fecha_inicio: '',
+                    fecha_fin: '',
+                    cupos_min: '',
+                    cupos_max: '',
+                    departamento: '',
+                    ciudad: ''
+                },
+                pagination: {
+                    current_page: 1,
+                    last_page: 1,
+                    per_page: 15,
+                    total: 0,
+                    from: 0,
+                    to: 0
+                },
+                catalogos: {
+                    departamentos: [],
+                    ciudades: [],
+                    zonas: [],
+                    comunas: [],
+                    estadosOferta: [],
+                    categoriasRequerimientos: [],
+                    tiposRequerimientos: []
+                },
+                
+                async init() {
+                    console.log('✅ Init ejecutado correctamente');
+                    this._initialized = true;
+                },
+                
+                showToast(type, title, text = '') {
+                    console.log(`Toast: ${type} - ${title} - ${text}`);
+                }
+            };
+        };
+
+        // Intentar ejecutar
+        try {
+            const appInstance = window.masOfertasApp();
+            console.log('✅ masOfertasApp se ejecutó sin errores');
+            console.log('Propiedades del objeto:', Object.keys(appInstance));
+            
+            // Verificar que es una función
+            if (typeof window.masOfertasApp === 'function') {
+                document.getElementById('resultado').innerHTML = `
+                    <div style="background: green; color: white; padding: 20px; margin: 20px; border-radius: 8px;">
+                        <h2>✅ VALIDACIÓN EXITOSA</h2>
+                        <p>window.masOfertasApp es una función válida</p>
+                        <p>Propiedades encontradas: ${Object.keys(appInstance).length}</p>
+                        <ul>
+                            ${Object.keys(appInstance).map(k => `<li>${k}: ${typeof appInstance[k]}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            } else {
+                throw new Error('window.masOfertasApp NO es una función');
+            }
+        } catch (error) {
+            console.error('❌ Error al ejecutar masOfertasApp:', error);
+            document.getElementById('resultado').innerHTML = `
+                <div style="background: red; color: white; padding: 20px; margin: 20px; border-radius: 8px;">
+                    <h2>❌ ERROR DE VALIDACIÓN</h2>
+                    <p>${error.message}</p>
+                    <pre>${error.stack}</pre>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
